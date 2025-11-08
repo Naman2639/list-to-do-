@@ -1,0 +1,42 @@
+#include <stdbool.h>
+#include <time.h>
+#include <stddef.h>
+
+typedef enum {
+    PRIORITY_LOW = 0,
+    PRIORITY_MEDIUM,
+    PRIORITY_HIGH
+} Priority;
+
+/* Simple singly-linked list of tags (small, fixed-length names) */
+typedef struct Tag {
+    char name[32];
+    struct Tag *next;
+} Tag;
+
+/* Task structure for a todo item */
+typedef struct Task {
+    int id;                         /* unique identifier */
+    char title[128];                /* short title */
+    char description[512];          /* longer description */
+    time_t due_date;                /* POSIX timestamp, 0 if none */
+    bool completed;                 /* completion flag */
+    Priority priority;              /* priority level */
+    float progress;                 /* 0.0 - 1.0 progress */
+    Tag *tags;                      /* linked list of tags (optional) */
+    struct Task *next;              /* linked list pointer for task lists */
+} Task;
+
+/* Optional project/collection that contains tasks */
+typedef struct Project {
+    char name[64];
+    Task *tasks;                    /* head of task linked list */
+    size_t task_count;
+} Project;
+
+/* Global app/state structure (minimal) */
+typedef struct AppState {
+    Project *projects;              /* head of projects linked list or array */
+    size_t project_count;
+    int next_task_id;               /* simple id generator */
+} AppState;
